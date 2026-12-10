@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural order includes zero. At zero the unique square matrix has determinant and permanent one, so including it preserves the conjecture.",
+      "clause": "field-and-square-order",
+      "conclusion": "The existential full-size minor assertion is required for each matrix that satisfies the determinant premise.",
+      "definitions": "The two occurrences of Fin n give separate row and column indices of the same size. The type of matrix entries is F.",
+      "dependencies": "Mathlib provides finite matrix indices and field operations. The quantification does not assume any characteristic or cardinality.",
+      "hypotheses": "The field instance supplies the field laws. The determinant condition restricts the universally quantified matrix to the nonsingular ones.",
+      "nonvacuity": "Identity matrices satisfy the premise over every field and in every order. The universal implication has admissible inputs.",
+      "quantifiers": "The quantifier order is field, order and square matrix. The field and order are arbitrary and the matrix is taken over that same field.",
+      "scope_and_credit": "The quantifiers match the printed statement of Kahn’s conjecture in Section 4. The paper records Kahn by surname.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant of the empty matrix is the empty signed permutation sum with value one, so the implication includes this case substantively.",
+      "clause": "nonsingularity",
+      "conclusion": "A matrix satisfying the determinant premise must admit a full-order column selection with nonzero permanent in the doubled matrix.",
+      "definitions": "For a square matrix over a field, nonsingularity is equivalent to a nonzero determinant, as displayed in the assumptions.",
+      "dependencies": "The determinant uses Mathlib’s square-matrix determinant. Domain correspondence uses the usual nonsingularity criterion over a field.",
+      "hypotheses": "The premise A.det ≠ 0 represents exactly the original nonsingularity restriction, with no additional premise on any entry.",
+      "nonvacuity": "Identity matrices have determinant one over every field. The characteristic-three witness in the literature note has repeated rows and determinant zero.",
+      "quantifiers": "The determinant is formed after choosing the field, the order and the matrix. Column choice occurs inside the resulting implication.",
+      "scope_and_credit": "Nonsingularity is part of Kahn’s printed conjecture. The fixed TrureTuring statement addresses the hypergraph conjectures 4 and 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order zero both summands of the column index are empty. Concatenation therefore gives the empty rectangular matrix of dimensions zero by zero.",
+      "clause": "two-column-copies",
+      "conclusion": "This construction has n rows and 2n columns and supplies the ambient matrix in which to find a square minor of full row order.",
+      "definitions": "Sum.elim evaluates A at the underlying column of either tagged copy. The tag gives two different column indices for each original column.",
+      "dependencies": "Lean sum types and Mathlib matrices suffice to define the duplicated columns. No polynomial correspondence is used for this construction.",
+      "hypotheses": "The copying operation is defined for every square matrix. The conjecture applies the operation to each one with nonzero determinant.",
+      "nonvacuity": "For a positive order the left inclusion itself is an available column embedding, so the representation permits selections of the requested size.",
+      "quantifiers": "The two column copies are defined for each original matrix. The witnessing column embedding can depend on the field, order and matrix.",
+      "scope_and_credit": "The paper defines AA as an n by 2n matrix made of two copies of A. The horizontal concatenation spells out its column structure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n equal to zero the only column embedding is empty and the resulting permanent is one. The full permanent rank is then zero.",
+      "clause": "full-permanent-rank",
+      "conclusion": "The n rows bound permanent rank above by n. A nonzero n-column minor reaches that bound, and a rank of n supplies a minor retaining all rows.",
+      "definitions": "Permanent rank is the largest order of a square submatrix with nonzero permanent. The row map is the identity, and numbering selected columns is immaterial.",
+      "dependencies": "Matrix.submatrix and Matrix.permanent express the witness. The equivalence with permanent rank uses the row bound and invariance under renumbering.",
+      "hypotheses": "The implication retains the nonzero determinant premise throughout. Distinct column indices are encoded directly by the embedding.",
+      "nonvacuity": "Taking the left copy of the identity matrix yields a minor of permanent one. For general inputs the target requires the existence of a nonzero minor, beyond mere existence of a column selection.",
+      "quantifiers": "For each admissible A the embedded column selection is existential. Its domain Fin n gives exactly n distinct selected column indices.",
+      "scope_and_credit": "This is the positive matrix assertion in Conjecture 26. The paper discusses an implication from Conjecture 4 and separately states Conjecture 27.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k is zero the symmetric group has the single empty permutation. Its term is an empty product equal to one.",
+      "clause": "permanent-definition",
+      "conclusion": "Matrix.permanent tests the same unsigned permutation sum for nonzeroness on the square submatrix selected from AA.",
+      "definitions": "The formula sums the entries c indexed by rows i and paired columns σ(i), multiplying once per row, with coefficient one for each permutation.",
+      "dependencies": "The permanent import supplies the unsigned permutation sum. Changing between indices from one and Fin k simply renumbers the rows and columns.",
+      "hypotheses": "Entries lie in an arbitrary field, so both the finite sum and product are defined in every characteristic, as required by the original statement.",
+      "nonvacuity": "An identity matrix of any order has permanent one because the identity term contributes one and every other permutation contributes zero.",
+      "quantifiers": "The permanent of any k by k minor sums a product over permutations of its k indices. The witness in this target has k equal to n.",
+      "scope_and_credit": "The displayed formula unpacks the permanent used in the paper’s citation to Yang Yu and applies to the same matrix property.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty case has permanent rank zero. Its inclusion adds a true instance, so it is equivalent to using positive orders only for the conjectural content.",
+      "clause": "empty-order",
+      "conclusion": "The unique empty embedding selects the full zero-order minor and its permanent is one, as required for this instance of the conclusion.",
+      "definitions": "Fin 0 is empty, so the zero-order submatrix has no entries and its permanent is defined with the empty permutation and product.",
+      "dependencies": "The boundary convention follows from the finite sum and product in Mathlib’s determinant and permanent, together with empty Fin 0 indices.",
+      "hypotheses": "The determinant premise holds for the zero-order matrix, since the unique empty term gives determinant one in the field.",
+      "nonvacuity": "There is a square matrix and column selection at order zero and its nonzero determinant meets the premise, so the case is not vacuous.",
+      "quantifiers": "The natural-number order in the Lean quantifier includes zero, using the same arbitrary-field quantifier as the positive orders.",
+      "scope_and_credit": "The frozen manuscript makes the empty convention explicit. The printed paper formulates the size as n by n without a separate boundary case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cbc56b83bb740b1d7783ef0d5c72ad40f6274cbc3c61bf5a93f9a3796a7c9a05",
+  "repository": "lean4human/L4H-20261210-022741-1971-KahnPermanentConjecture",
+  "reviewer_operation": "site-review-Gcy_GLqmDeVK_0UKgzUW9DCFxc3z7jAvvCNSyCqnvxY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete standalone assertion at Conjecture 26 on page 18 quantifies over all fields and nonsingular square matrices and requires full permanent rank after doubling the columns. The frozen spans cover these quantifiers, nonsingularity, the two column copies, full permanent rank, the unsigned permanent and the empty convention. The printed rank equality and the Lean full-size minor assertion are equivalent by the row bound and permanent invariance under reordering. The paper treats the neighboring hypergraph and vector conjectures as separate statements.",
+  "source_digest": "5dca93e0507ef740f01fe87f62a1c21cddd4c70f8c574d1f2478b43a685db7f8",
+  "target_id": "proposition"
+}
