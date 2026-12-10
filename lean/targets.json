@@ -24,6 +24,30 @@
           "value": "肯定答案将把任意可逆矩阵中每列可选两次时的满积和式秩与通常的矩阵可逆性联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "Order zero is an automatic case. The determinant and permanent of the unique empty square matrix are one. Its unique empty column embedding gives permanent rank zero.",
+        "correspondence": {
+          "conclusion": "The paper asserts permanent rank equal to the row count. Lean requires an embedding choosing that many columns with nonzero permanent and retains every row.",
+          "correspondence": "Any square submatrix uses at most n rows. One of order n has all rows, and any order of its distinct columns gives the same permanent. This yields equivalence with the existential target.",
+          "definitions": "The paper’s AA copies the columns horizontally and perrank measures the maximum size of a square submatrix with nonzero permanent. The frozen manuscript spells out the usual unsigned permutation sum.",
+          "hypotheses": "The paper assumes an arbitrary field and a nonsingular square matrix. Lean quantifies over the field, order and square matrix, then assumes its determinant is nonzero.",
+          "reviewer": "site-review-Gcy_GLqmDeVK_0UKgzUW9DCFxc3z7jAvvCNSyCqnvxY",
+          "scope": "The source credits Kahn and separately credits Grytczuk for observing the implication discussed from Conjecture 4. The fixed related result addresses Conjectures 4 and 28. Conjecture 27 has its own vector conclusion.",
+          "source_statement": "Anholcer et al., Alon–Tarsi for hypergraphs, arXiv:2501.00157v2, Section 4, printed and PDF page 18, Conjecture 26. “For any n × n nonsingular matrix A over any field, perrank(AA) = n.”"
+        },
+        "dependencies": "Mathlib’s square-matrix determinant, unsigned permanent and submatrix give the needed operations. The mathematical correspondence uses the row bound and column order invariance of permanent.",
+        "domains": "The matrix is over an arbitrary field, with finite row indices Fin n and two tagged copies of Fin n for doubled columns. No hypothesis limits field size or characteristic.",
+        "evidence": {
+          "audit_sha256": "6c2c0eeb9e87fe3b34dfe7e5f52e1c06fc6f80426e04f50e450a8fc9ced64131",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cbc56b83bb740b1d7783ef0d5c72ad40f6274cbc3c61bf5a93f9a3796a7c9a05"
+        },
+        "nonvacuity": "For every field and order, the identity matrix is nonsingular and has a nonzero permanent minor in the left copy. The conjecture asks for a suitable minor for all nonsingular matrices.",
+        "preparer": "site-publication-9ba446963fbb236c3e4d0c8f21bd6178154d34f2",
+        "reviewer": "site-review-Gcy_GLqmDeVK_0UKgzUW9DCFxc3z7jAvvCNSyCqnvxY",
+        "source_sha256": "5dca93e0507ef740f01fe87f62a1c21cddd4c70f8c574d1f2478b43a685db7f8",
+        "target_digest": "467a713b3c2748eff34dcfa46245ceb9465def25639a99c27b907e26a8ee5b36"
+      },
       "source": {
         "authors": [
           "Marcin Anholcer",
@@ -42,7 +66,7 @@
         "revision": "9ba446963fbb236c3e4d0c8f21bd6178154d34f2",
         "sha256": "5dca93e0507ef740f01fe87f62a1c21cddd4c70f8c574d1f2478b43a685db7f8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "467a713b3c2748eff34dcfa46245ceb9465def25639a99c27b907e26a8ee5b36"
     }
   }
