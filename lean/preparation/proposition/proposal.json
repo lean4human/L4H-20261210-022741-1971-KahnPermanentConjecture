@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the following assertion hold for every field $F$, every nonnegative integer $n$, and every invertible matrix $A\\in F^{n\\times n}$?",
+      "id": "field-and-square-order",
+      "lean_fragment": "  ∀ (F : Type*) [Field F] (n : ℕ) (A : Matrix (Fin n) (Fin n) F),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Invertibility of $A$ is equivalent to $\\det A\\ne 0$.",
+      "id": "nonsingularity",
+      "lean_fragment": "A.det ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $AA=[A\\mid A]$ denotes the horizontal concatenation of two copies of $A$, an $n\\times 2n$ matrix.",
+      "id": "two-column-copies",
+      "lean_fragment": "def kahnDoubleColumns {F : Type*} {n : ℕ} (A : Matrix (Fin n) (Fin n) F) :\n    Matrix (Fin n) (Fin n ⊕ Fin n) F :=\n  fun i j => Sum.elim (A i) (A i) j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{perrank}(AA)=n.\n$$\n\nHere $AA=[A\\mid A]$ denotes the horizontal concatenation of two copies of $A$, an $n\\times 2n$ matrix. For a matrix $B$, its permanent rank $\\operatorname{perrank}(B)$ is the largest order of a square submatrix with nonzero permanent. Since $AA$ has exactly $n$ rows, the asserted equality is equivalent to the existence of an $n\\times n$ submatrix of $AA$ obtained by choosing $n$ distinct columns and retaining all rows, whose permanent is nonzero.",
+      "id": "full-permanent-rank",
+      "lean_fragment": "      ∃ c : Fin n ↪ (Fin n ⊕ Fin n),\n        Matrix.permanent ((kahnDoubleColumns A).submatrix\n          (fun i : Fin n => i) (fun j : Fin n => c j)) ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$C=(c_{ij})_{i,j=1}^k$ its permanent is\n\n$$\n\\operatorname{per}(C)=\\sum_{\\sigma\\in S_k}\\prod_{i=1}^k c_{i,\\sigma(i)},\n$$\n\nwhere $S_k$ is the symmetric group on $k$ indices.",
+      "id": "permanent-definition",
+      "lean_fragment": "Matrix.permanent ((kahnDoubleColumns A).submatrix",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$0\\times 0$ matrix, use the convention $\\operatorname{per}(\\varnothing)=1$.",
+      "id": "empty-order",
+      "lean_fragment": "  ∀ (F : Type*) [Field F] (n : ℕ) (A : Matrix (Fin n) (Fin n) F),\n    A.det ≠ 0 →\n      ∃ c : Fin n ↪ (Fin n ⊕ Fin n),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ba446963fbb236c3e4d0c8f21bd6178154d34f2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target encodes horizontal doubling by tagged column indices and full permanent rank by an injectively chosen square minor with nonzero permanent.",
+      "credit": "Anholcer and coauthors attribute the conjecture to Kahn in Conjecture 26 of Alon–Tarsi for hypergraphs. They credit Grytczuk for the implication they discuss from Conjecture 4.",
+      "motivation": "Kahn’s conjecture asks whether invertibility guarantees full permanent rank after every column is supplied twice, over an arbitrary field.",
+      "statement": "Does the following assertion hold for every field $F$, every nonnegative integer $n$, and every invertible matrix $A\\in F^{n\\times n}$?\n\n$$\n\\operatorname{perrank}(AA)=n.\n$$\n\nHere $AA=[A\\mid A]$ denotes the horizontal concatenation of two copies of $A$, an $n\\times 2n$ matrix. For a matrix $B$, its permanent rank $\\operatorname{perrank}(B)$ is the largest order of a square submatrix with nonzero permanent. Since $AA$ has exactly $n$ rows, the asserted equality is equivalent to the existence of an $n\\times n$ submatrix of $AA$ obtained by choosing $n$ distinct columns and retaining all rows, whose permanent is nonzero.\n\nAnholcer et al. discuss this conjecture as a consequence of their Conjecture 4. The fixed TrureTuring declaration on Conjectures 4 and 28 gives a characteristic-three hypergraph counterexample. Its associated coefficient matrix has all three rows equal to $(1,1,-1)$ and is singular. This witness fails the invertibility hypothesis of Conjecture 26, whose universal matrix assertion remains unresolved by that declaration.",
+      "title": "Kahn's Permanent Conjecture (Anholcer et al., Conjecture 26)"
+    },
+    "zh": {
+      "contribution": "Lean 用带左右标记的列指标表达横向拼接，并把满积和式秩表达为存在由单射选列得到、积和式非零的满阶子矩阵。",
+      "credit": "Anholcer 等在《Alon–Tarsi for hypergraphs》的猜想 26 中将该猜想归功于 Kahn，并将文中讨论的由猜想 4 导出的蕴含归功于 Grytczuk。",
+      "motivation": "Kahn 的猜想询问，在任意域上把可逆矩阵的每列提供两次，是否总能得到满积和式秩。",
+      "statement": "对任意域 $F$、任意非负整数 $n$ 以及任意可逆矩阵 $A\\in F^{n\\times n}$，下列断言是否成立？\n\n$$\n\\operatorname{perrank}(AA)=n.\n$$\n\n这里 $AA=[A\\mid A]$ 表示将 $A$ 的两个副本横向拼接得到的 $n\\times 2n$ 矩阵。矩阵 $B$ 的积和式秩 $\\operatorname{perrank}(B)$ 是积和式非零的方形子矩阵的最大阶数。由于 $AA$ 恰有 $n$ 行，所断言的等式等价于存在一个 $n\\times n$ 子矩阵，它由选取 $AA$ 的 $n$ 个不同列并保留全部行得到，且其积和式非零。\n\nAnholcer 等将此猜想作为其猜想 4 的推论加以讨论。TrureTuring 针对猜想 4 与猜想 28 的固定声明给出了一个特征三域上的超图反例。其对应系数矩阵的三行均为 $(1,1,-1)$，因而是奇异矩阵。该反例不满足猜想 26 的可逆性假设，该声明仍未解决猜想 26 的全称矩阵断言。",
+      "title": "Kahn（卡恩）积和式猜想（Anholcer 等，猜想 26）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-022741-1971-KahnPermanentConjecture",
+  "review_scope": {
+    "boundary_cases": "Order zero is an automatic case. The determinant and permanent of the unique empty square matrix are one. Its unique empty column embedding gives permanent rank zero.",
+    "correspondence": {
+      "conclusion": "The paper asserts permanent rank equal to the row count. Lean requires an embedding choosing that many columns with nonzero permanent and retains every row.",
+      "correspondence": "Any square submatrix uses at most n rows. One of order n has all rows, and any order of its distinct columns gives the same permanent. This yields equivalence with the existential target.",
+      "definitions": "The paper’s AA copies the columns horizontally and perrank measures the maximum size of a square submatrix with nonzero permanent. The frozen manuscript spells out the usual unsigned permutation sum.",
+      "hypotheses": "The paper assumes an arbitrary field and a nonsingular square matrix. Lean quantifies over the field, order and square matrix, then assumes its determinant is nonzero.",
+      "reviewer": "site-review-Gcy_GLqmDeVK_0UKgzUW9DCFxc3z7jAvvCNSyCqnvxY",
+      "scope": "The source credits Kahn and separately credits Grytczuk for observing the implication discussed from Conjecture 4. The fixed related result addresses Conjectures 4 and 28. Conjecture 27 has its own vector conclusion.",
+      "source_statement": "Anholcer et al., Alon–Tarsi for hypergraphs, arXiv:2501.00157v2, Section 4, printed and PDF page 18, Conjecture 26. “For any n × n nonsingular matrix A over any field, perrank(AA) = n.”"
+    },
+    "dependencies": "Mathlib’s square-matrix determinant, unsigned permanent and submatrix give the needed operations. The mathematical correspondence uses the row bound and column order invariance of permanent.",
+    "domains": "The matrix is over an arbitrary field, with finite row indices Fin n and two tagged copies of Fin n for doubled columns. No hypothesis limits field size or characteristic.",
+    "nonvacuity": "For every field and order, the identity matrix is nonsingular and has a nonzero permanent minor in the left copy. The conjecture asks for a suitable minor for all nonsingular matrices.",
+    "preparer": "site-publication-9ba446963fbb236c3e4d0c8f21bd6178154d34f2",
+    "reviewer": "site-review-Gcy_GLqmDeVK_0UKgzUW9DCFxc3z7jAvvCNSyCqnvxY",
+    "source_sha256": "5dca93e0507ef740f01fe87f62a1c21cddd4c70f8c574d1f2478b43a685db7f8",
+    "target_digest": "467a713b3c2748eff34dcfa46245ceb9465def25639a99c27b907e26a8ee5b36"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcin Anholcer",
+      "Bartłomiej Bosek",
+      "Grzegorz Gutowski",
+      "Michał Lasoń",
+      "Jakub Przybyło",
+      "Oriol Serra",
+      "Michał Tuczyński",
+      "Lluís Vena",
+      "Mariusz Zając"
+    ],
+    "locator": "arXiv:2501.00157v2, §4 (Applications), Conjecture 26, printed and PDF p. 18.",
+    "path": "README.md",
+    "prior_credit": "Anholcer et al. explicitly credit Kahn in the paragraph introducing Conjecture 26 and cite [9] Matt DeVos, Matrix choosability (2000), [20] János Nagy and Péter Pál Pach, The Alon–Jaeger–Tarsi conjecture via group ring identities (2025), and [29] Yang Yu, The permanent rank of a matrix (1999). The supplied paper identifies Kahn by surname and leaves the original proposal year unspecified. Grytczuk is credited with pointing out the implication from Conjecture 4. TrureTuring’s fixed result on Conjectures 4 and 28 uses a singular coefficient matrix and leaves Conjecture 26 open in the supplied evidence.",
+    "revision": "9ba446963fbb236c3e4d0c8f21bd6178154d34f2",
+    "sha256": "5dca93e0507ef740f01fe87f62a1c21cddd4c70f8c574d1f2478b43a685db7f8"
+  },
+  "source_digest": "5dca93e0507ef740f01fe87f62a1c21cddd4c70f8c574d1f2478b43a685db7f8",
+  "sources": {
+    "README.md": {
+      "sha256": "5dca93e0507ef740f01fe87f62a1c21cddd4c70f8c574d1f2478b43a685db7f8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.LinearAlgebra.Matrix.Permanent\n\n/-- Horizontal concatenation of two copies of A, with distinct column indices. -/\ndef kahnDoubleColumns {F : Type*} {n : ℕ} (A : Matrix (Fin n) (Fin n) F) :\n    Matrix (Fin n) (Fin n ⊕ Fin n) F :=\n  fun i j => Sum.elim (A i) (A i) j\n\n/-- Conjecture 26: some n-column square submatrix of AA has nonzero permanent. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type*) [Field F] (n : ℕ) (A : Matrix (Fin n) (Fin n) F),\n    A.det ≠ 0 →\n      ∃ c : Fin n ↪ (Fin n ⊕ Fin n),\n        Matrix.permanent ((kahnDoubleColumns A).submatrix\n          (fun i : Fin n => i) (fun j : Fin n => c j)) ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "467a713b3c2748eff34dcfa46245ceb9465def25639a99c27b907e26a8ee5b36"
+  },
+  "target_id": "proposition"
+}
